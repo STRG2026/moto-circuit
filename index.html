@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121417">
+  <title>Moto Circuit — знакомство с гоночной трассой</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Moto Circuit — начало страницы">
+        <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ff543d"/><path d="M9 25 14 11l4 9 7-9 2 14M8 25h5m9 0h6" stroke="#131518" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+        <span>MOTO<span class="brand-accent">CIRCUIT</span><small>ЛАБОРАТОРИЯ ГОНОЧНЫХ ТРАСС</small></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#circuit">Трасса</a>
+        <a href="#guide">Секторы</a>
+        <a href="#about">О проекте</a>
+      </nav>
+      <span class="header-tag"><span></span> SVG / 01</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> МОТОСПОРТ / ИНТЕРАКТИВНАЯ СХЕМА</p>
+        <h1 id="hero-title">Почувствуй<br>ритм <em>трассы.</em></h1>
+        <p class="hero-desc">Изучи конфигурацию кольца, исследуй его секторы и проследи, как проходит демонстрационный круг.</p>
+        <a class="button primary hero-button" href="#circuit">Исследовать трассу <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-mark" aria-hidden="true">01<span>/04</span></div>
+        <div class="hero-meta-text">
+          <span>УЧЕБНАЯ КОНФИГУРАЦИЯ</span>
+          <strong>Северное<br> кольцо</strong>
+          <p>Вымышленная трасса<br> для демонстрации SVG.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="circuit-section container" id="circuit" aria-labelledby="circuit-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span></span> 01 / КАРТА</p><h2 id="circuit-title">Северное кольцо</h2></div>
+        <p class="section-note">Схема не является картой реального автодрома.<br> Характеристики условные.</p>
+      </div>
+      <div class="stat-grid">
+        <article class="stat"><span>Длина круга</span><strong>3,20 <small>км</small></strong><span>Условная дистанция</span></article>
+        <article class="stat"><span>Секторы</span><strong>04</strong><span>Разные конфигурации</span></article>
+        <article class="stat"><span>Направление</span><strong class="direction-stat">↺</strong><span>Против часовой стрелки</span></article>
+        <article class="stat"><span>Тип покрытия</span><strong class="word-stat">Асфальт</strong><span>Кольцевая конфигурация</span></article>
+      </div>
+      <div class="workspace">
+        <figure class="panel map-panel">
+          <div class="panel-top">
+            <div><p class="panel-kicker">ИНТЕРАКТИВНАЯ ВЕКТОРНАЯ КАРТА</p><h3>Конфигурация трека</h3></div>
+            <div class="zoom" aria-label="Управление масштабом">
+              <button id="zoom-out" type="button" aria-label="Уменьшить масштаб" title="Уменьшить масштаб">−</button>
+              <button id="zoom-reset" type="button" aria-label="Сбросить масштаб" title="Сбросить масштаб">100%</button>
+              <button id="zoom-in" type="button" aria-label="Увеличить масштаб" title="Увеличить масштаб">+</button>
+            </div>
+          </div>
+          <div class="map-stage">
+            <svg id="track-svg" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-title map-desc">
+              <title id="map-title">Интерактивная схема Северного кольца</title>
+              <desc id="map-desc">Замкнутая трасса из четырёх секторов. Секторы можно выбрать на карте или кнопками под ней.</desc>
+              <defs>
+                <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#2c3138" stroke-width="1"/></pattern>
+                <pattern id="checks" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h5v5H0zM5 5h5v5H5z" fill="#eef0f1"/><path d="M5 0h5v5H5zM0 5h5v5H0z" fill="#15191d"/></pattern>
+                <marker id="direction-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 7 4 1 7z" fill="#c4c9d1"/></marker>
+              </defs>
+              <rect width="760" height="440" class="map-background"/>
+              <rect width="760" height="440" fill="url(#grid)" opacity=".65"/>
+              <path class="terrain" d="M202 300Q133 259 169 202L212 150Q235 131 270 189Q317 242 372 195Q435 153 482 166H584Q617 173 627 231L561 295Z"/>
+              <path class="terrain-line" d="M250 295H539M248 280H539M495 169V280" fill="none"/>
+              <text x="388" y="247" class="infield-label" text-anchor="middle">СЕВЕРНОЕ КОЛЬЦО</text>
+              <text x="388" y="263" class="infield-sub" text-anchor="middle">КОНФИГУРАЦИЯ № 01</text>
+              <g class="map-decoration" aria-hidden="true">
+                <path d="M32 57V25M32 25l-5 10m5-10 5 10" fill="none" stroke="#a1a9b5" stroke-width="1.5"/>
+                <text x="32" y="69" text-anchor="middle">С</text>
+                <path d="M31 384h70m-70-4v8m35-8v8m35-8v8" fill="none" stroke="#a1a9b5" stroke-width="1.5"/>
+                <text x="31" y="401">СХЕМА НЕ В МАСШТАБЕ</text>
+              </g>
+              <!-- Невидимая осевая линия используется для вычисления позиции маркера. -->
+              <path id="route-path" d="M170 338 L548 338 C624 338 678 298 678 235 C678 164 622 115 550 115 L442 115 C391 115 374 174 329 174 C276 174 282 80 205 80 C151 80 113 114 96 155 C69 215 73 269 108 311 C124 330 146 338 170 338 Z" fill="none" stroke="none"/>
+              <path d="M170 338 L548 338 C624 338 678 298 678 235 C678 164 622 115 550 115 L442 115 C391 115 374 174 329 174 C276 174 282 80 205 80 C151 80 113 114 96 155 C69 215 73 269 108 311 C124 330 146 338 170 338 Z" class="track-edge"/>
+              <path d="M170 338 L548 338 C624 338 678 298 678 235 C678 164 622 115 550 115 L442 115 C391 115 374 174 329 174 C276 174 282 80 205 80 C151 80 113 114 96 155 C69 215 73 269 108 311 C124 330 146 338 170 338 Z" class="track-road"/>
+              <!-- Секторы последовательно образуют ту же замкнутую осевую линию. -->
+              <g class="sector sector-1" data-sector="1" role="button" tabindex="0" aria-label="Сектор 1: стартовая прямая" aria-pressed="true">
+                <path class="sector-hit" d="M170 338 L548 338 C624 338 678 298 678 235"/>
+                <path class="sector-line" d="M170 338 L548 338 C624 338 678 298 678 235"/>
+                <g class="sector-pin" transform="translate(365 338)"><circle r="17"/><text y="5" text-anchor="middle">01</text></g>
+              </g>
+              <g class="sector sector-2" data-sector="2" role="button" tabindex="0" aria-label="Сектор 2: северная дуга" aria-pressed="false">
+                <path class="sector-hit" d="M678 235 C678 164 622 115 550 115 L442 115"/>
+                <path class="sector-line" d="M678 235 C678 164 622 115 550 115 L442 115"/>
+                <g class="sector-pin" transform="translate(565 115)"><circle r="17"/><text y="5" text-anchor="middle">02</text></g>
+              </g>
+              <g class="sector sector-3" data-sector="3" role="button" tabindex="0" aria-label="Сектор 3: связка поворотов" aria-pressed="false">
+                <path class="sector-hit" d="M442 115 C391 115 374 174 329 174 C276 174 282 80 205 80 C151 80 113 114 96 155"/>
+                <path class="sector-line" d="M442 115 C391 115 374 174 329 174 C276 174 282 80 205 80 C151 80 113 114 96 155"/>
+                <g class="sector-pin" transform="translate(329 174)"><circle r="17"/><text y="5" text-anchor="middle">03</text></g>
+              </g>
+              <g class="sector sector-4" data-sector="4" role="button" tabindex="0" aria-label="Сектор 4: финальная дуга" aria-pressed="false">
+                <path class="sector-hit" d="M96 155 C69 215 73 269 108 311 C124 330 146 338 170 338"/>
+                <path class="sector-line" d="M96 155 C69 215 73 269 108 311 C124 330 146 338 170 338"/>
+                <g class="sector-pin" transform="translate(82 238)"><circle r="17"/><text y="5" text-anchor="middle">04</text></g>
+              </g>
+              <g id="direction-layer" aria-hidden="true">
+                <path d="M235 320h55" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+                <path d="M600 309q27-12 41-37" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+                <path d="M650 183q-15-28-42-43" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+                <path d="M500 97h-42" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+                <path d="M386 132q-14 17-32 24" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+                <path d="M253 98q-15-14-35-13" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+                <path d="M111 185q-11 32-11 62" class="direction-arrow" marker-end="url(#direction-arrow)"/>
+              </g>
+              <g aria-hidden="true" transform="translate(170 338)"><rect x="-7" y="-18" width="14" height="36" fill="url(#checks)"/><text x="0" y="38" text-anchor="middle" class="start-label">СТАРТ / ФИНИШ</text></g>
+              <g id="rider" aria-hidden="true" transform="translate(170 338)"><circle r="12" class="rider-halo"/><circle r="6.5" class="rider-dot"/><path d="m6 0-5-3v6z" fill="#121417"/></g>
+            </svg>
+          </div>
+          <figcaption class="map-caption">
+            <div class="layer-settings">
+              <label><input type="checkbox" id="show-sectors" checked> Цвета секторов</label>
+              <label><input type="checkbox" id="show-direction" checked> Направление</label>
+            </div>
+            <span>Выберите сектор на схеме</span>
+          </figcaption>
+          <p id="map-status" class="sr-only" role="status">Масштаб 100%.</p>
+        </figure>
+
+        <aside class="panel details" aria-labelledby="sector-title">
+          <div class="details-top"><p class="panel-kicker">ВЫБРАННЫЙ СЕКТОР</p><span class="sector-indicator" id="detail-color"></span></div>
+          <span class="detail-number" id="detail-number">01 <small>/ 04</small></span>
+          <h3 id="sector-title">Стартовая прямая</h3>
+          <p id="sector-description">Длинный прямой участок и плавный переход в первый поворот. Здесь начинается и заканчивается демонстрационный круг.</p>
+          <dl class="details-list">
+            <div><dt>Длина</dt><dd id="sector-length">0,94 км</dd></div>
+            <div><dt>Конфигурация</dt><dd id="sector-type">Прямая и дуга</dd></div>
+            <div><dt>Доля круга</dt><dd id="sector-share">29,4%</dd></div>
+          </dl>
+          <div class="sector-navigation" aria-label="Выбор сектора">
+            <button id="previous-sector" class="button secondary" type="button" aria-label="Предыдущий сектор">←</button>
+            <span id="sector-position">1 из 4</span>
+            <button id="next-sector" class="button secondary" type="button" aria-label="Следующий сектор">→</button>
+          </div>
+          <div class="details-footer">Условные данные учебной модели, не рекомендации по прохождению трассы.</div>
+          <p class="sr-only" id="sector-announcement" role="status"></p>
+        </aside>
+      </div>
+
+      <article class="panel simulation" aria-labelledby="simulation-title">
+        <div class="sim-intro"><p class="panel-kicker">02 / ДЕМОНСТРАЦИЯ</p><h3 id="simulation-title">Демонстрационный круг</h3><p>Маркер движется по осевой линии SVG-трассы.</p></div>
+        <div class="sim-controls">
+          <div class="play-controls">
+            <button id="play" class="button primary" type="button">▶︎ Запустить</button>
+            <button id="restart" class="button secondary" type="button" aria-label="Начать круг заново">↺ Сброс</button>
+            <label class="speed-label" for="speed">Темп <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+          </div>
+          <div class="progress-heading"><label for="lap-progress">Положение на круге</label><output id="progress-value" for="lap-progress">0%</output></div>
+          <input type="range" id="lap-progress" min="0" max="100" step="1" value="0">
+          <p id="simulation-status" class="small-note" role="status">Готово к запуску. Темп анимации условный.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="container guide" id="guide" aria-labelledby="guide-title">
+      <div class="section-head"><div><p class="eyebrow"><span></span> 03 / РАЗБОР ТРАССЫ</p><h2 id="guide-title">Четыре сектора</h2></div><p class="section-note">Выберите карточку, чтобы выделить сектор на карте.</p></div>
+      <div class="sector-grid">
+        <article class="sector-card sector-1"><span class="card-index">01</span><h3>Стартовая прямая</h3><p>Протяжённый участок и плавная дуга.</p><button type="button" class="sector-choice" data-select-sector="1" aria-pressed="true">Выбрать <span>↗</span></button></article>
+        <article class="sector-card sector-2"><span class="card-index">02</span><h3>Северная дуга</h3><p>Широкий разворот с короткой прямой.</p><button type="button" class="sector-choice" data-select-sector="2" aria-pressed="false">Выбрать <span>↗</span></button></article>
+        <article class="sector-card sector-3"><span class="card-index">03</span><h3>Связка поворотов</h3><p>Чередование дуг с изменением направления.</p><button type="button" class="sector-choice" data-select-sector="3" aria-pressed="false">Выбрать <span>↗</span></button></article>
+        <article class="sector-card sector-4"><span class="card-index">04</span><h3>Финальная дуга</h3><p>Возвращение на стартовую прямую.</p><button type="button" class="sector-choice" data-select-sector="4" aria-pressed="false">Выбрать <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <section class="container about" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow"><span></span> 04 / О ПРОЕКТЕ</p><h2 id="about-title">Графика без потери качества</h2><p>SVG позволяет масштабировать схему, выделять её составные части и вычислять координаты объектов на кривой. Все элементы карты являются векторными, а стили организованы с помощью SCSS.</p></div>
+      <div class="tech-list"><span>HTML5 <small>Семантика</small></span><span>SCSS <small>Препроцессор</small></span><span>SVG <small>Векторная графика</small></span><span>JS <small>Интерактивность</small></span></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>MOTO<span class="brand-accent">CIRCUIT</span> <small>· Практическая работа</small></span><a href="#top">Наверх ↑</a></div></footer>
+  <noscript><p class="container">Включите JavaScript для интерактивного управления схемой.</p></noscript>
+</body>
+</html>

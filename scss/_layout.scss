@@ -1,0 +1,90 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.site-header { border-bottom: 1px solid v.$border; }
+.header-inner {
+  min-height: 76px; display: flex; align-items: center; gap: 24px; justify-content: space-between;
+  nav {
+    display: flex; gap: 26px; align-items: center;
+    a { color: v.$muted; font-size: 13px; font-weight: 600; &:hover { color: v.$text; } }
+  }
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 20px; letter-spacing: -.8px;
+  svg { flex-shrink: 0; }
+  small { display: block; margin-top: 2px; color: v.$muted; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+}
+.brand-accent { color: v.$accent; }
+.header-tag {
+  display: flex; align-items: center; gap: 7px; color: v.$muted; font-size: 11px; letter-spacing: .7px;
+  span { width: 7px; height: 7px; border-radius: 50%; background: #79d4a3; }
+}
+.hero {
+  padding-block: 55px 43px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: end;
+  h1 {
+    font-size: clamp(46px, 6.6vw, 88px); line-height: .98; font-weight: 850;
+    letter-spacing: -.055em; margin-block: 16px 20px;
+    em { color: v.$accent; font-style: normal; }
+  }
+}
+.hero-desc { color: v.$muted; font-size: 16px; line-height: 1.7; max-width: 520px; }
+.hero-button { margin-top: 23px; padding-inline: 20px; }
+.hero-meta {
+  border-left: 1px solid v.$border; border-bottom: 1px solid v.$border;
+  padding: 22px 0 25px 25px; display: flex; gap: 22px; align-items: center; justify-content: space-between;
+}
+.hero-mark {
+  color: #464e57; font-size: clamp(60px, 11vw, 150px); font-weight: 900; letter-spacing: -.1em; line-height: .9;
+  span { display: block; font-size: 22px; letter-spacing: -.03em; margin-top: 8px; }
+}
+.hero-meta-text {
+  span { font-size: 9px; letter-spacing: 1.2px; color: v.$accent; font-weight: 700; }
+  strong { display: block; font-size: clamp(21px, 2.5vw, 32px); line-height: 1.1; margin-block: 10px; }
+  p { font-size: 12px; line-height: 1.6; color: v.$muted; }
+}
+.circuit-section { padding-block: 25px 35px; border-top: 1px solid v.$border; }
+.section-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px;
+  h2 { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -.035em; margin-top: 8px; }
+}
+.section-note { color: v.$muted; font-size: 12px; line-height: 1.5; text-align: right; }
+.stat-grid { @include m.grid(4); margin-bottom: 16px; }
+.stat {
+  @include m.panel; padding: 17px 20px;
+  span { display: block; font-size: 11px; color: v.$muted; line-height: 1.5; }
+  strong { font-size: 32px; display: block; line-height: 1.15; margin-block: 6px; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+  small { font-size: 14px; color: v.$muted; letter-spacing: 0; font-weight: 500; }
+  .direction-stat { font-size: 32px; }
+  .word-stat { font-size: 25px; letter-spacing: -.7px; line-height: 1.47; }
+}
+.workspace { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(260px, 1fr); gap: 16px; align-items: stretch; }
+.guide { padding-block: 32px 40px; border-top: 1px solid v.$border; }
+.sector-grid { @include m.grid(4); }
+.sector-card {
+  @include m.panel; padding: 18px; display: flex; flex-direction: column; gap: 9px;
+  border-top: 3px solid var(--sector-color); transition: border-color .2s, background .2s;
+  &:has(button[aria-pressed="true"]) { background: #25292e; border-color: var(--sector-color); }
+  .card-index { color: var(--sector-color); font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  h3 { font-size: 16px; line-height: 1.3; }
+  p { color: v.$muted; font-size: 13px; line-height: 1.55; margin-bottom: 6px; }
+}
+.sector-choice {
+  color: v.$text; background: transparent; border: 1px solid #414750; border-radius: 7px; padding: 9px 11px;
+  display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; margin-top: auto;
+  &:hover, &[aria-pressed="true"] { border-color: var(--sector-color); color: var(--sector-color); }
+}
+.about {
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; border-top: 1px solid v.$border; padding-block: 34px 44px;
+  h2 { font-size: clamp(24px, 3vw, 35px); margin: 10px 0; letter-spacing: -.035em; }
+  p:not(.eyebrow) { font-size: 14px; color: v.$muted; line-height: 1.7; max-width: 640px; }
+}
+.tech-list {
+  @include m.grid(2, 10px);
+  span { @include m.panel; padding: 15px; font-weight: 750; font-size: 17px; }
+  small { display: block; color: v.$muted; font-size: 11px; margin-top: 5px; font-weight: 400; }
+}
+.site-footer { border-top: 1px solid v.$border; }
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 70px; font-weight: 750; font-size: 13px;
+  small, a { color: v.$muted; font-size: 11px; font-weight: 500; }
+}

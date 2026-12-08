@@ -1,0 +1,20 @@
+@use 'variables' as v;
+
+// Общие блоки, фокус и компактная адаптивная сетка.
+@mixin panel {
+  background: v.$panel;
+  border: 1px solid v.$border;
+  border-radius: v.$radius;
+  min-width: 0;
+}
+
+@mixin focus {
+  outline: 2px solid v.$accent-hover;
+  outline-offset: 4px;
+}
+
+@mixin grid($columns, $gap: 14px) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gap;
+}

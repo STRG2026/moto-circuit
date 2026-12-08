@@ -1,0 +1,108 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Цветовые переменные секторов формируются из единой SCSS-карты.
+@each $number, $color in v.$sectors {
+  .sector-#{$number} { --sector-color: #{$color}; }
+}
+.map-panel { overflow: hidden; padding: 17px; display: flex; flex-direction: column; }
+.panel-top {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 14px;
+  h3 { font-size: 19px; margin-top: 5px; letter-spacing: -.4px; }
+}
+.zoom {
+  display: flex; border: 1px solid #3c424b; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+  button { padding: 8px 10px; border: 0; background: #252a30; color: v.$text; font-size: 15px; min-width: 34px; }
+  button + button { border-left: 1px solid #3c424b; }
+  button:hover:not(:disabled) { background: #363c44; }
+  button:focus-visible { outline-offset: -3px; }
+  #zoom-reset { font-size: 11px; font-weight: 700; min-width: 50px; }
+}
+.map-stage {
+  border: 1px solid #323840; border-radius: 11px; overflow: hidden; background: v.$panel-deep;
+  svg { width: 100%; height: auto; aspect-ratio: 760 / 440; }
+}
+.map-background { fill: #171b20; }
+.terrain { fill: #1b2528; stroke: #2d3c3e; stroke-width: 1; }
+.terrain-line { stroke: #334347; stroke-width: 1; stroke-dasharray: 4 6; }
+.infield-label { fill: #698084; font-size: 14px; font-weight: 750; letter-spacing: 3px; }
+.infield-sub { fill: #698084; font-size: 9px; letter-spacing: 2px; }
+.map-decoration { fill: #98a2b1; font-size: 9px; letter-spacing: .9px; }
+.track-edge { stroke: #666b74; stroke-width: 36; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.track-road { stroke: #333840; stroke-width: 29; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sector {
+  cursor: pointer;
+  outline: none;
+  .sector-hit { stroke: transparent; stroke-width: 44; fill: none; pointer-events: stroke; }
+  .sector-line {
+    stroke: var(--sector-color); stroke-width: 5; opacity: .72; fill: none; pointer-events: none;
+    stroke-linecap: butt; stroke-linejoin: round; transition: stroke-width .16s, opacity .16s, stroke .16s;
+  }
+  .sector-pin {
+    circle { fill: #171b20; stroke: var(--sector-color); stroke-width: 2; }
+    text { fill: var(--sector-color); font-weight: 800; font-size: 13px; pointer-events: none; }
+  }
+  &:hover, &:focus-visible, &[aria-pressed="true"] {
+    .sector-line { stroke-width: 10; opacity: 1; }
+    .sector-pin { circle { fill: var(--sector-color); } text { fill: #15191d; } }
+  }
+  &:focus-visible .sector-pin circle { stroke: #fff; stroke-width: 3.5; }
+}
+#track-svg.no-colors {
+  .sector-line { stroke: #9da6b3; opacity: .65; }
+  .sector[aria-pressed="true"] .sector-line { stroke: #e9eef3; opacity: 1; }
+  .sector-pin circle { stroke: #a4adb9; }
+  .sector-pin text { fill: #dce0e5; }
+  .sector[aria-pressed="true"] .sector-pin circle { fill: #dce0e5; }
+  .sector[aria-pressed="true"] .sector-pin text { fill: #171b20; }
+}
+.direction-arrow { fill: none; stroke: #c4c9d1; stroke-width: 1.6; stroke-linecap: round; }
+#direction-layer, #rider, .map-decoration, .start-label { pointer-events: none; }
+.start-label { fill: #c9ced5; font-size: 10px; font-weight: 700; letter-spacing: .8px; }
+.rider-halo { fill: #fff; opacity: .18; }
+.rider-dot { fill: #fff; stroke: #15191d; stroke-width: 1.5; }
+.map-caption {
+  margin-top: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  color: v.$muted; font-size: 11px;
+}
+.layer-settings {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  label { display: inline-flex; align-items: center; gap: 5px; color: v.$text; cursor: pointer; }
+  input { margin: 0; width: 16px; height: 16px; accent-color: v.$accent; }
+}
+.details { display: flex; flex-direction: column; padding: 21px; }
+.details-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sector-indicator { width: 12px; height: 12px; border-radius: 50%; background: var(--sector-color, #ff684f); box-shadow: 0 0 0 5px #ffffff0a; flex-shrink: 0; }
+.detail-number {
+  color: var(--sector-color, #ff684f); font-weight: 850; font-size: 52px; letter-spacing: -2px; margin: 18px 0 2px; line-height: 1;
+  small { font-weight: 500; font-size: 15px; color: v.$muted; letter-spacing: 0; }
+}
+.details {
+  h3 { font-size: 23px; line-height: 1.2; margin: 8px 0 10px; letter-spacing: -.5px; }
+  #sector-description { font-size: 13px; line-height: 1.65; color: v.$muted; }
+}
+.details-list {
+  margin-block: 19px 16px;
+  div { display: flex; justify-content: space-between; align-items: baseline; gap: 9px; padding: 11px 0; border-top: 1px solid v.$border; font-size: 12px; }
+  dt { color: v.$muted; }
+  dd { font-weight: 700; text-align: right; }
+}
+.sector-navigation {
+  display: flex; justify-content: space-between; align-items: center; gap: 9px; margin-top: auto;
+  span { font-size: 12px; color: v.$muted; }
+  .button { min-width: 43px; padding: 8px 12px; font-size: 18px; }
+}
+.details-footer { font-size: 10px; color: v.$muted; line-height: 1.5; margin-top: 15px; }
+.simulation {
+  margin-top: 16px; padding: 19px 21px; display: grid; grid-template-columns: 1fr 1.45fr; gap: 24px; align-items: center;
+  h3 { font-size: 21px; margin: 6px 0 5px; letter-spacing: -.4px; }
+  .sim-intro p:not(.panel-kicker) { color: v.$muted; font-size: 13px; line-height: 1.5; }
+}
+.play-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.speed-label {
+  display: inline-flex; gap: 7px; align-items: center; color: v.$muted; font-size: 12px; margin-left: auto;
+  select { color: v.$text; background: #252a30; border: 1px solid #383f48; border-radius: 7px; padding: 9px; }
+}
+.progress-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: v.$muted; }
+#lap-progress { width: 100%; margin: 10px 0 8px; accent-color: v.$accent; cursor: pointer; }
+#progress-value { color: v.$text; font-weight: 700; font-variant-numeric: tabular-nums; }
